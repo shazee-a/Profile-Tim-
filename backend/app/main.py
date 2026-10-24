@@ -209,3 +209,95 @@ def submit_vote(vote: VoteInput):
         if item in polling_db:
             polling_db[item] += 1
     return {"message": "Vote berhasil", "votes": polling_db, "chart_image": generate_pie_chart_base64()}
+
+
+
+# --- Model Input Data (Pydantic) ---
+class CompareInput(BaseModel):
+    bilangan_1: float
+    bilangan_2: float
+
+class DiskonInput(BaseModel):
+    total_pembelian: float
+
+
+# ---  Penentuan Nilai Maksimal & Minimal (Penggunaan IF) ---
+@app.post("/api/v1/branching/max-min")
+def cek_maksimal_minimal(data: CompareInput):
+    if data.bilangan_1 > data.bilangan_2:
+        maksimal = data.bilangan_1
+        minimal = data.bilangan_2
+        keterangan = "Bilangan pertama lebih besar dari bilangan kedua."
+    elif data.bilangan_2 > data.bilangan_1:
+        maksimal = data.bilangan_2
+        minimal = data.bilangan_1
+        keterangan = "Bilangan kedua lebih besar dari bilangan pertama."
+    else:
+        maksimal = data.bilangan_1
+        minimal = data.bilangan_2
+        keterangan = "Kedua bilangan bernilai sama."
+
+    return {
+        "maksimal": maksimal,
+        "minimal": minimal,
+        "keterangan": keterangan
+    }
+
+
+# --- Penentuan Diskon (Penggunaan Nested IF) ---
+@app.post("/api/v1/branching/diskon-if")
+def hitung_diskon_nested_if(data: DiskonInput):
+    pembelian = data.total_pembelian
+    
+    # Logika Nested IF / If Bertingkat
+    if pembelian >= 1500000:
+        persen_diskon = 0.30
+    elif pembelian >= 1000000:
+        persen_diskon = 0.20
+    elif pembelian >= 500000:
+        persen_diskon = 0.10
+    else:
+        persen_diskon = 0.0
+
+    nilai_diskon = pembelian * persen_diskon
+    total_bayar = pembelian - nilai_diskon
+
+    return {
+        "pembelian_sebelum_diskon": pembelian,
+        "persen_diskon": int(persen_diskon * 100),
+        "nilai_diskon": nilai_diskon,
+        "total_yang_harus_dibayar": total_bayar
+    }
+
+
+# ---  Penentuan Diskon (Penggunaan Switch-Case / Match-Case) ---
+@app.post("/api/v1/branching/diskon-switch")
+def hitung_diskon_switch_case(data: DiskonInput):
+    pembelian = data.total_pembelian
+
+    # Simulasi Switch-Case di Python (Match-Case)
+    match pembelian:
+        case p if p >= 1500000:
+            persen_diskon = 0.30
+            kategori = ">= Rp 1.5 Juta"
+        case p if 1000000 <= p < 1500000:
+            persen_diskon = 0.20
+            kategori = "Rp 1 Juta s/d < Rp 1.5 Juta"
+        case p if 500000 <= p < 1000000:
+            persen_diskon = 0.10
+            kategori = "Rp 500 Rb s/d < Rp 1 Juta"
+        case _:
+            persen_diskon = 0.0
+            kategori = "< Rp 500 Rb"
+
+    nilai_diskon = pembelian * persen_diskon
+    total_bayar = pembelian - nilai_diskon
+
+    return {
+        "metode": "Switch-Case",
+        "kategori": kategori,
+        "pembelian_sebelum_diskon": pembelian,
+        "persen_diskon": int(persen_diskon * 100),
+        "nilai_diskon": nilai_diskon,
+        "total_yang_harus_dibayar": total_bayar
+    }

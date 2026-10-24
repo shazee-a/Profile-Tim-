@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import BranchingFeature from './branching/BranchingFeature';
 import LuasCalculator from './math/LuasCalculator';
 import QuestionnaireFeature from './quiz/QuestionnaireFeature';
 
@@ -7,7 +8,7 @@ export default function ProjectSection() {
   const { width } = useWindowDimensions();
   const isMobile = width < 600;
 
-  const [activeMenu, setActiveMenu] = useState<'math' | 'quiz'>('math');
+  const [activeMenu, setActiveMenu] = useState<'math' | 'quiz' | 'branching'>('math');
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
 
   // ===== PERSISTENT STATE UNTUK KUESIONER & POLLING =====
@@ -22,10 +23,12 @@ export default function ProjectSection() {
 
   const animMath = useRef(new Animated.Value(activeMenu === 'math' ? 1 : 0)).current;
   const animQuiz = useRef(new Animated.Value(activeMenu === 'quiz' ? 1 : 0)).current;
+  const animBranching = useRef(new Animated.Value(activeMenu === 'branching' ? 1 : 0)).current;
 
-  const handleHoverIn = (type: 'math' | 'quiz') => {
+  const handleHoverIn = (type: 'math' | 'quiz' | 'branching') => {
     setHoveredMenu(type);
-    Animated.timing(type === 'math' ? animMath : animQuiz, {
+    const targetAnim = type === 'math' ? animMath : type === 'quiz' ? animQuiz : animBranching;
+    Animated.timing(targetAnim, {
       toValue: 1,
       duration: 200,
       easing: Easing.out(Easing.quad),
@@ -33,10 +36,11 @@ export default function ProjectSection() {
     }).start();
   };
 
-  const handleHoverOut = (type: 'math' | 'quiz') => {
+  const handleHoverOut = (type: 'math' | 'quiz' | 'branching') => {
     setHoveredMenu(null);
     if (activeMenu !== type) {
-      Animated.timing(type === 'math' ? animMath : animQuiz, {
+      const targetAnim = type === 'math' ? animMath : type === 'quiz' ? animQuiz : animBranching;
+      Animated.timing(targetAnim, {
         toValue: 0,
         duration: 200,
         easing: Easing.out(Easing.quad),
@@ -45,15 +49,11 @@ export default function ProjectSection() {
     }
   };
 
-  const handleSwitchTab = (type: 'math' | 'quiz') => {
+  const handleSwitchTab = (type: 'math' | 'quiz' | 'branching') => {
     setActiveMenu(type);
-    if (type === 'math') {
-      Animated.timing(animMath, { toValue: 1, duration: 200, useNativeDriver: false }).start();
-      Animated.timing(animQuiz, { toValue: 0, duration: 200, useNativeDriver: false }).start();
-    } else {
-      Animated.timing(animQuiz, { toValue: 1, duration: 200, useNativeDriver: false }).start();
-      Animated.timing(animMath, { toValue: 0, duration: 200, useNativeDriver: false }).start();
-    }
+    Animated.timing(animMath, { toValue: type === 'math' ? 1 : 0, duration: 200, useNativeDriver: false }).start();
+    Animated.timing(animQuiz, { toValue: type === 'quiz' ? 1 : 0, duration: 200, useNativeDriver: false }).start();
+    Animated.timing(animBranching, { toValue: type === 'branching' ? 1 : 0, duration: 200, useNativeDriver: false }).start();
   };
 
   const widthMathLine = animMath.interpolate({
@@ -66,9 +66,15 @@ export default function ProjectSection() {
     outputRange: ['0%', '50%'],
   });
 
+  const widthBranchingLine = animBranching.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0%', '50%'],
+  });
+
   return (
     <View style={styles.container}>
       <View style={[styles.subNavBar, isMobile && styles.subNavBarMobile]}>
+        {/* Tab 1 */}
         <TouchableOpacity
           onPress={() => handleSwitchTab('math')}
           // @ts-ignore
@@ -89,6 +95,7 @@ export default function ProjectSection() {
           <Animated.View style={[styles.lineUnder, { width: widthMathLine, backgroundColor: '#FF1236' }]} />
         </TouchableOpacity>
 
+        {/* Tab 2 */}
         <TouchableOpacity
           onPress={() => handleSwitchTab('quiz')}
           // @ts-ignore
@@ -108,11 +115,33 @@ export default function ProjectSection() {
           </Text>
           <Animated.View style={[styles.lineUnder, { width: widthQuizLine, backgroundColor: '#FF1236' }]} />
         </TouchableOpacity>
+
+        {/* Tab 3: Branching Feature */}
+        <TouchableOpacity
+          onPress={() => handleSwitchTab('branching')}
+          // @ts-ignore
+          onMouseEnter={() => handleHoverIn('branching')}
+          onMouseLeave={() => handleHoverOut('branching')}
+          activeOpacity={0.8}
+          style={styles.navButton}
+        >
+          <Text
+            style={[
+              styles.navText,
+              isMobile && styles.navTextMobile,
+              (activeMenu === 'branching' || hoveredMenu === 'branching') && styles.navTextActive,
+            ]}
+          >
+            Branching Feature
+          </Text>
+          <Animated.View style={[styles.lineUnder, { width: widthBranchingLine, backgroundColor: '#FF1236' }]} />
+        </TouchableOpacity>
       </View>
 
-      {activeMenu === 'math' ? (
-        <LuasCalculator />
-      ) : (
+      {/* RENDER KONTEN */}
+      {activeMenu === 'math' && <LuasCalculator />}
+
+      {activeMenu === 'quiz' && (
         <QuestionnaireFeature
           soalList={soalList}
           setSoalList={setSoalList}
@@ -132,6 +161,8 @@ export default function ProjectSection() {
           setVoted={setVoted}
         />
       )}
+
+      {activeMenu === 'branching' && <BranchingFeature />}
     </View>
   );
 }

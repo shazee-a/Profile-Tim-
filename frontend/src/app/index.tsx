@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -95,7 +95,7 @@ export default function Index() {
 
   return (
     <View style={styles.layar}>
-      {/* ===== FLOATING NAVBAR UTAMA ===== */}
+      {/* ===== FLOATING NAVBAR UTAMA (BERSIH: HOME, PROJECT, ABOUT US) ===== */}
       <View
         pointerEvents="box-none"
         style={[styles.floatingNavWrapper, isMobile && styles.floatingNavWrapperMobile]}
