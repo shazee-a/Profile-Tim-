@@ -42,7 +42,15 @@ class JawabanUser(BaseModel):
     soal_id: int
     pilihan_user: List[int]
 
-# ==================== DATABASE INITIALIZATION (MULAI DARI 0 VOTE) ====================
+# Schema baru untuk Tugas Branching (Percabangan)
+class BilanganInput(BaseModel):
+    bil1: float
+    bil2: float
+
+class PembelianInput(BaseModel):
+    total_pembelian: float
+
+# ==================== DATABASE INITIALIZATION ====================
 polling_db: Dict[str, int] = {
     "Badminton": 0,
     "Catur": 0,
@@ -114,10 +122,9 @@ SOAL_DATABASE = [
     }
 ]
 
-# ==================== HELPER GENERATE PIE CHART HANYA UNTUK VOTE > 0 ====================
+# ==================== HELPER GENERATE PIE CHART ====================
 def generate_pie_chart_base64() -> str:
     active_items = {k: v for k, v in polling_db.items() if v > 0}
-    
     if not active_items:
         return ""
 
@@ -126,23 +133,17 @@ def generate_pie_chart_base64() -> str:
     colors = [COLOR_MAP[label] for label in labels]
 
     fig, ax = plt.subplots(figsize=(5, 4.5), facecolor='none')
-    
-    # Pie Chart Full Lingkaran Murni (Tanpa width/donut)
     wedges, texts, autotexts = ax.pie(
-        values, 
-        labels=labels, 
-        autopct='%1.1f%%',
-        startangle=140,
-        colors=colors,
+        values, labels=labels, autopct='%1.1f%%',
+        startangle=140, colors=colors,
         wedgeprops=dict(edgecolor='white', linewidth=1.5)
     )
-    
     for t in texts:
-        t.set_color('#111827')  # Teks label gelap tajam
+        t.set_color('#111827')
         t.set_fontsize(9)
         t.set_fontweight('bold')
     for at in autotexts:
-        at.set_color('#ffffff')  # Angka persentase putih di dalam pie
+        at.set_color('#ffffff')
         at.set_fontsize(9)
         at.set_fontweight('bold')
 
@@ -211,6 +212,7 @@ def submit_vote(vote: VoteInput):
     return {"message": "Vote berhasil", "votes": polling_db, "chart_image": generate_pie_chart_base64()}
 
 
+<<<<<<< HEAD
 
 # --- Model Input Data (Pydantic) ---
 class CompareInput(BaseModel):
@@ -265,10 +267,59 @@ def hitung_diskon_nested_if(data: DiskonInput):
     return {
         "pembelian_sebelum_diskon": pembelian,
         "persen_diskon": int(persen_diskon * 100),
+=======
+# ==================== ENDPOINTS TUGAS BRANCHING (PERCABANGAN & SWITCH-CASE) ====================
+
+# 1. Penggunaan IF (Maksimal & Minimal 2 Bilangan)
+@app.post("/api/v1/branching/max-min")
+def tentukan_max_min(data: BilanganInput):
+    if data.bil1 > data.bil2:
+        nilai_max = data.bil1
+        nilai_min = data.bil2
+        keterangan = "Bilangan pertama lebih besar dari bilangan kedua."
+    else:
+        nilai_max = data.bil2
+        nilai_min = data.bil1
+        keterangan = "Bilangan kedua lebih besar atau sama dengan bilangan pertama."
+        
+    return {
+        "metode": "Cascading IF",
+        "bilangan_1": data.bil1,
+        "bilangan_2": data.bil2,
+        "nilai_maksimal": nilai_max,
+        "nilai_minimal": nilai_min,
+        "keterangan": keterangan
+    }
+
+# 2. Penggunaan Nested IF (Diskon Bertingkat)
+@app.post("/api/v1/branching/nested-if")
+def hitung_diskon_nested_if(data: PembelianInput):
+    total = data.total_pembelian
+    
+    if total >= 1500000:
+        diskon_persen = 30
+    else:
+        if total >= 1000000:
+            diskon_persen = 20
+        else:
+            if total >= 500000:
+                diskon_persen = 10
+            else:
+                diskon_persen = 0
+                
+    nilai_diskon = total * (diskon_persen / 100)
+    total_bayar = total - nilai_diskon
+    
+    return {
+        "metode": "Nested IF",
+        "pembelian_sebelum_diskon": total,
+        "diskon_persen": diskon_persen,
+>>>>>>> 595a62e (feature(branching): Cascading if-else & switching)
         "nilai_diskon": nilai_diskon,
         "total_yang_harus_dibayar": total_bayar
     }
 
+<<<<<<< HEAD
 
 # ---  Penentuan Diskon (Penggunaan Switch-Case / Match-Case) ---
 @app.post("/api/v1/branching/diskon-switch")
@@ -298,6 +349,30 @@ def hitung_diskon_switch_case(data: DiskonInput):
         "kategori": kategori,
         "pembelian_sebelum_diskon": pembelian,
         "persen_diskon": int(persen_diskon * 100),
+=======
+# 3. Penggunaan Switch-Case (Match-Case Python untuk Diskon)
+@app.post("/api/v1/branching/switch-case")
+def hitung_diskon_switch_case(data: PembelianInput):
+    total = data.total_pembelian
+    
+    match total:
+        case t if t >= 1500000:
+            diskon_persen = 30
+        case t if t >= 1000000:
+            diskon_persen = 20
+        case t if t >= 500000:
+            diskon_persen = 10
+        case _:
+            diskon_persen = 0
+            
+    nilai_diskon = total * (diskon_persen / 100)
+    total_bayar = total - nilai_diskon
+    
+    return {
+        "metode": "Switch-Case (Match-Case)",
+        "pembelian_sebelum_diskon": total,
+        "diskon_persen": diskon_persen,
+>>>>>>> 595a62e (feature(branching): Cascading if-else & switching)
         "nilai_diskon": nilai_diskon,
         "total_yang_harus_dibayar": total_bayar
     }

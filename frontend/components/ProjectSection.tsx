@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 import { useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import BranchingFeature from './branching/BranchingFeature';
+=======
+import React, { useState } from 'react';
+import { Animated, Easing, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import BranchingFeature from './BranchingFeature';
+>>>>>>> 595a62e (feature(branching): Cascading if-else & switching)
 import LuasCalculator from './math/LuasCalculator';
 import QuestionnaireFeature from './quiz/QuestionnaireFeature';
 
@@ -21,6 +27,7 @@ export default function ProjectSection() {
   const [chartImage, setChartImage] = useState<string>('');
   const [voted, setVoted] = useState<boolean>(false);
 
+<<<<<<< HEAD
   const animMath = useRef(new Animated.Value(activeMenu === 'math' ? 1 : 0)).current;
   const animQuiz = useRef(new Animated.Value(activeMenu === 'quiz' ? 1 : 0)).current;
   const animBranching = useRef(new Animated.Value(activeMenu === 'branching' ? 1 : 0)).current;
@@ -29,6 +36,16 @@ export default function ProjectSection() {
     setHoveredMenu(type);
     const targetAnim = type === 'math' ? animMath : type === 'quiz' ? animQuiz : animBranching;
     Animated.timing(targetAnim, {
+=======
+  const [animMath] = useState(() => new Animated.Value(activeMenu === 'math' ? 1 : 0));
+  const [animQuiz] = useState(() => new Animated.Value(activeMenu === 'quiz' ? 1 : 0));
+  const [animBranching] = useState(() => new Animated.Value(activeMenu === 'branching' ? 1 : 0));
+
+  const handleHoverIn = (type: 'math' | 'quiz' | 'branching') => {
+    setHoveredMenu(type);
+    const animation = type === 'math' ? animMath : type === 'quiz' ? animQuiz : animBranching;
+    Animated.timing(animation, {
+>>>>>>> 595a62e (feature(branching): Cascading if-else & switching)
       toValue: 1,
       duration: 200,
       easing: Easing.out(Easing.quad),
@@ -39,8 +56,13 @@ export default function ProjectSection() {
   const handleHoverOut = (type: 'math' | 'quiz' | 'branching') => {
     setHoveredMenu(null);
     if (activeMenu !== type) {
+<<<<<<< HEAD
       const targetAnim = type === 'math' ? animMath : type === 'quiz' ? animQuiz : animBranching;
       Animated.timing(targetAnim, {
+=======
+      const animation = type === 'math' ? animMath : type === 'quiz' ? animQuiz : animBranching;
+      Animated.timing(animation, {
+>>>>>>> 595a62e (feature(branching): Cascading if-else & switching)
         toValue: 0,
         duration: 200,
         easing: Easing.out(Easing.quad),
@@ -116,7 +138,10 @@ export default function ProjectSection() {
           <Animated.View style={[styles.lineUnder, { width: widthQuizLine, backgroundColor: '#FF1236' }]} />
         </TouchableOpacity>
 
+<<<<<<< HEAD
         {/* Tab 3: Branching Feature */}
+=======
+>>>>>>> 595a62e (feature(branching): Cascading if-else & switching)
         <TouchableOpacity
           onPress={() => handleSwitchTab('branching')}
           // @ts-ignore
@@ -138,10 +163,16 @@ export default function ProjectSection() {
         </TouchableOpacity>
       </View>
 
+<<<<<<< HEAD
       {/* RENDER KONTEN */}
       {activeMenu === 'math' && <LuasCalculator />}
 
       {activeMenu === 'quiz' && (
+=======
+      {activeMenu === 'math' ? (
+        <LuasCalculator />
+      ) : activeMenu === 'quiz' ? (
+>>>>>>> 595a62e (feature(branching): Cascading if-else & switching)
         <QuestionnaireFeature
           soalList={soalList}
           setSoalList={setSoalList}
@@ -160,6 +191,8 @@ export default function ProjectSection() {
           voted={voted}
           setVoted={setVoted}
         />
+      ) : (
+        <BranchingFeature />
       )}
 
       {activeMenu === 'branching' && <BranchingFeature />}
