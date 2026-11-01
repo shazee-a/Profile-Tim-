@@ -20,43 +20,15 @@ const SPORT_ICONS: { [key: string]: string } = {
   'Lari Marathon': '🏃‍♂️',
 };
 
-interface QuizProps {
-  soalList: any[];
-  setSoalList: React.Dispatch<React.SetStateAction<any[]>>;
-  currentSoalIdx: number;
-  setCurrentSoalIdx: React.Dispatch<React.SetStateAction<number>>;
-  selectedAnswers: { [key: number]: number[] };
-  setSelectedAnswers: React.Dispatch<React.SetStateAction<{ [key: number]: number[] }>>;
-  feedback: { [key: number]: any };
-  setFeedback: React.Dispatch<React.SetStateAction<{ [key: number]: any }>>;
-  featureMode: 'quiz' | 'polling';
-  setFeatureMode: React.Dispatch<React.SetStateAction<'quiz' | 'polling'>>;
-  selectedSports: string[];
-  setSelectedSports: React.Dispatch<React.SetStateAction<string[]>>;
-  chartImage: string;
-  setChartImage: React.Dispatch<React.SetStateAction<string>>;
-  voted: boolean;
-  setVoted: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
-export default function QuestionnaireFeature({
-  soalList,
-  setSoalList,
-  currentSoalIdx,
-  setCurrentSoalIdx,
-  selectedAnswers,
-  setSelectedAnswers,
-  feedback,
-  setFeedback,
-  featureMode,
-  setFeatureMode,
-  selectedSports,
-  setSelectedSports,
-  chartImage,
-  setChartImage,
-  voted,
-  setVoted,
-}: QuizProps) {
+export default function QuestionnaireFeature() {
+  const [soalList, setSoalList] = useState<any[]>([]);
+  const [currentSoalIdx, setCurrentSoalIdx] = useState(0);
+  const [selectedAnswers, setSelectedAnswers] = useState<{ [key: number]: number[] }>({});
+  const [feedback, setFeedback] = useState<{ [key: number]: any }>({});
+  const [featureMode, setFeatureMode] = useState<'quiz' | 'polling'>('quiz');
+  const [selectedSports, setSelectedSports] = useState<string[]>([]);
+  const [chartImage, setChartImage] = useState('');
+  const [voted, setVoted] = useState(false);
   const { width } = useWindowDimensions();
   const isMobile = width < 768; // Deteksi tampilan layar HP
 

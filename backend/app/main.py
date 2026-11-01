@@ -287,3 +287,27 @@ def hitung_diskon_switch_case(data: PembelianInput):
         "nilai_diskon": nilai_diskon,
         "total_yang_harus_dibayar": total_bayar
     }
+
+# ==================== ENDPOINTS TUGAS GAMES ====================
+
+# Database simulasi sederhana di memori untuk menyimpan high score game
+games_score_db: Dict[str, int] = {
+    "tebak_angka_best_score": 0,
+    "tictactoe_wins_x": 0,
+    "tictactoe_wins_o": 0
+}
+
+class ScoreInput(BaseModel):
+    game_name: str
+    score: int
+
+@app.get("/api/v1/games/scores")
+def get_game_scores():
+    return {"scores": games_score_db}
+
+@app.post("/api/v1/games/score")
+def update_game_score(data: ScoreInput):
+    if data.game_name in games_score_db:
+        games_score_db[data.game_name] = data.score
+        return {"message": "Skor berhasil diperbarui", "scores": games_score_db}
+    raise HTTPException(status_code=404, detail="Kategori game tidak ditemukan")
