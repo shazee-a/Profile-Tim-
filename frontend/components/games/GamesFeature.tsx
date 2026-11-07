@@ -1,18 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useEffect, useState } from 'react';
 import {
+  Image,
+  ImageBackground,
+  ImageStyle,
+  Platform,
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
-  View,
-  ImageBackground,
-  Image,
-  TouchableWithoutFeedback,
-  Platform,
   TextStyle,
-  ImageStyle,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 
 export default function GamesFeature() {
   const [activeGameTab, setActiveGameTab] = useState<'tebak' | 'tictactoe' | 'jetpackGame'>('jetpackGame');
@@ -85,7 +85,7 @@ export default function GamesFeature() {
   
   const targetProfiles = [
     { name: 'Bahlil', isWarga: false, img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80' },
-    { name: 'Koruptor', isWarga: false, img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80' },
+    { name: 'Prabowo', isWarga: false, img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80' },
     { name: 'Warga Sipil', isWarga: true, img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80' }
   ];
   
