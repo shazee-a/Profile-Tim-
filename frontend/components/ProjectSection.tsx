@@ -12,16 +12,19 @@ import BranchingFeature from "./branching/BranchingFeature";
 import GamesFeature from "./games/GamesFeature";
 import LuasCalculator from "./math/LuasCalculator";
 import QuestionnaireFeature from "./quiz/QuestionnaireFeature";
+import BilanganFeature from "./bilangan/BilanganFeature"; // <-- Komponen Deret Bilangan baru
 
 export default function ProjectSection() {
   const { width } = useWindowDimensions();
   const isMobile = width < 600;
 
   const [selectedProject, setSelectedProject] = useState<
-    "math" | "quiz" | "branching" | "games" | null
+    "math" | "quiz" | "branching" | "games" | "bilangan" | null
   >(null);
 
-  const openProject = (type: "math" | "quiz" | "branching" | "games") => {
+  const openProject = (
+    type: "math" | "quiz" | "branching" | "games" | "bilangan",
+  ) => {
     setSelectedProject(type);
   };
 
@@ -128,6 +131,28 @@ export default function ProjectSection() {
               </View>
             </ImageBackground>
           </TouchableOpacity>
+
+          {/* Kartu 5: Fitur Deret Bilangan & Perulangan (Baru) */}
+          <TouchableOpacity
+            style={styles.cardBox}
+            onPress={() => openProject("bilangan")}
+            activeOpacity={0.9}
+          >
+            <ImageBackground
+              source={{
+                uri: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
+              }}
+              style={styles.cardBg}
+              imageStyle={styles.cardImageStyle}
+            >
+              <View style={styles.cardOverlay}>
+                <Text style={styles.cardCategory}>LOOPING & ALGORITHM</Text>
+                <Text style={styles.cardTitle}>
+                  Fitur Deret Bilangan (For, While, Do-While & Prima)
+                </Text>
+              </View>
+            </ImageBackground>
+          </TouchableOpacity>
         </View>
       ) : (
         /* Jika Proyek Dipilih, Tampilkan Halaman Penuh Imersif */
@@ -152,6 +177,7 @@ export default function ProjectSection() {
             {selectedProject === "quiz" && <QuestionnaireFeature />}
             {selectedProject === "branching" && <BranchingFeature />}
             {selectedProject === "games" && <GamesFeature />}
+            {selectedProject === "bilangan" && <BilanganFeature />}
           </ScrollView>
         </View>
       )}
