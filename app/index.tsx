@@ -9,6 +9,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import BilanganFeature from './components/bilangan/BilanganFeature';
 import Header from './components/Header';
 import ProjectSection from './components/ProjectSection';
 import RodaKartu from './components/RodaKartu';
@@ -22,6 +23,9 @@ export default function Index() {
   const scrollRef = useRef<ScrollView>(null);
   const [activeTab, setActiveTab] = useState<'home' | 'project' | 'about'>('home');
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
+
+  // State untuk memilih fitur aktif (termasuk 'bilangan')
+  const [activeFeature, setActiveFeature] = useState<string | null>(null);
 
   const [posisiProject, setPosisiProject] = useState(0);
   const [posisiAbout, setPosisiAbout] = useState(0);
@@ -244,6 +248,25 @@ export default function Index() {
           }}
         >
           <ProjectSection />
+
+          {/* Tombol Akses & Tampilan Komponen Bilangan */}
+          <View style={{ marginTop: 24, alignItems: 'center' }}>
+            <TouchableOpacity 
+              style={styles.cardBilangan} 
+              onPress={() => setActiveFeature(activeFeature === 'bilangan' ? null : 'bilangan')}
+            >
+              <Text style={styles.cardTitle}>
+                {activeFeature === 'bilangan' ? 'TUTUP DERETAN BILANGAN' : 'BUKA DERETAN BILANGAN'}
+              </Text>
+              <Text style={styles.cardSubtitle}>For, While, Do-While & Bilangan Prima</Text>
+            </TouchableOpacity>
+
+            {activeFeature === 'bilangan' && (
+              <View style={{ width: '100%', marginTop: 16 }}>
+                <BilanganFeature />
+              </View>
+            )}
+          </View>
         </View>
 
         <View
@@ -285,6 +308,9 @@ const styles = StyleSheet.create({
   isiScrollMobile: { paddingTop: 18 },
   seksiHome: { width: '100%' },
   areaBody: { width: '100%', maxWidth: 900, paddingHorizontal: 10, marginTop: 20, marginBottom: 40 },
+  cardBilangan: { width: '100%', backgroundColor: '#1E1E1E', padding: 18, borderRadius: 12, borderWidth: 1, borderColor: '#FF1236', alignItems: 'center' },
+  cardTitle: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold', marginBottom: 4 },
+  cardSubtitle: { color: '#A0A0A0', fontSize: 12 },
   areaBawahTransparan: { width: '100%', alignItems: 'center', backgroundColor: 'transparent', paddingBottom: 20, marginTop: 20 },
   areaRoda: { width: '100%', alignItems: 'center', backgroundColor: 'transparent' },
   wadahPetunjuk: { width: '100%', alignItems: 'center', paddingHorizontal: 16, zIndex: 30 },

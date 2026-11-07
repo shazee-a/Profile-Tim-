@@ -311,3 +311,81 @@ def update_game_score(data: ScoreInput):
         games_score_db[data.game_name] = data.score
         return {"message": "Skor berhasil diperbarui", "scores": games_score_db}
     raise HTTPException(status_code=404, detail="Kategori game tidak ditemukan")
+
+# ==================== ENDPOINTS TUGAS DERET BILANGAN (PERULANGAN) ====================
+
+@app.get("/api/v1/looping/bulat")
+def deret_bilangan_bulat():
+    """1. Bilangan Bulat menggunakan for (20 angka pertama: 1 s.d. 20)"""
+    hasil = []
+    for i in range(1, 21):
+        hasil.append(i)
+    return {
+        "metode": "Perulangan For",
+        "deskripsi": "Bilangan Bulat 1 sampai 20",
+        "deret": hasil
+    }
+
+@app.get("/api/v1/looping/ganjil")
+def deret_bilangan_ganjil():
+    """2. Bilangan Ganjil menggunakan while (20 angka ganjil pertama)"""
+    hasil = []
+    i = 1
+    while len(hasil) < 20:
+        if i % 2 != 0:
+            hasil.append(i)
+        i += 1
+    return {
+        "metode": "Perulangan While",
+        "deskripsi": "20 Angka Ganjil Pertama",
+        "deret": hasil
+    }
+
+@app.get("/api/v1/looping/fibonacci")
+def deret_bilangan_fibonacci():
+    """3. Bilangan Fibonacci menggunakan simulasi do-while (20 angka pertama)"""
+    hasil = []
+    n = 20
+    if n > 0:
+        a, b = 0, 1
+        count = 0
+        while True:  # Simulasi do-while di Python
+            if count == 0:
+                hasil.append(0)
+            elif count == 1:
+                hasil.append(1)
+            else:
+                next_val = a + b
+                a = b
+                b = next_val
+                hasil.append(next_val)
+            count += 1
+            if count >= n:
+                break
+    return {
+        "metode": "Perulangan Do-While (Simulasi)",
+        "deskripsi": "20 Deret Angka Fibonacci Pertama",
+        "deret": hasil
+    }
+
+@app.get("/api/v1/looping/prima")
+def deret_bilangan_prima():
+    """4. Bilangan Prima (20 angka prima pertama)"""
+    hasil = []
+    num = 2
+    while len(hasil) < 20:
+        is_prime = True
+        i = 2
+        while i * i <= num:
+            if num % i == 0:
+                is_prime = False
+                break
+            i += 1
+        if is_prime:
+            hasil.append(num)
+        num += 1
+    return {
+        "metode": "Algoritma Bilangan Prima",
+        "deskripsi": "20 Angka Prima Pertama",
+        "deret": hasil
+    }
