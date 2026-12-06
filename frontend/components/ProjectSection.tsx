@@ -8,11 +8,11 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import BilanganFeature from "./bilangan/BilanganFeature";
 import BranchingFeature from "./branching/BranchingFeature";
 import GamesFeature from "./games/GamesFeature";
 import LuasCalculator from "./math/LuasCalculator";
 import QuestionnaireFeature from "./quiz/QuestionnaireFeature";
-import BilanganFeature from "./bilangan/BilanganFeature";
 import SortingFeature from "./sorting/SortingFeature";
 
 export default function ProjectSection() {
