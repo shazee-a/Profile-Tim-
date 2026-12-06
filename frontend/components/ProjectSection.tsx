@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import {
   ImageBackground,
   ScrollView,
@@ -40,12 +40,10 @@ export default function ProjectSection() {
         Pilih modul tugas pemrograman mobile di bawah ini
       </Text>
 
-      {/* Jika Belum Pilih Proyek, Tampilkan Grid Kartu */}
       {selectedProject === null ? (
         <View
           style={[styles.gridContainer, isMobile && styles.gridContainerMobile]}
         >
-          {/* Kartu 1: Mathematics */}
           <TouchableOpacity
             style={styles.cardBox}
             onPress={() => openProject("math")}
@@ -67,7 +65,6 @@ export default function ProjectSection() {
             </ImageBackground>
           </TouchableOpacity>
 
-          {/* Kartu 2: Quiz & Polling */}
           <TouchableOpacity
             style={styles.cardBox}
             onPress={() => openProject("quiz")}
@@ -89,7 +86,6 @@ export default function ProjectSection() {
             </ImageBackground>
           </TouchableOpacity>
 
-          {/* Kartu 3: Branching */}
           <TouchableOpacity
             style={styles.cardBox}
             onPress={() => openProject("branching")}
@@ -111,7 +107,6 @@ export default function ProjectSection() {
             </ImageBackground>
           </TouchableOpacity>
 
-          {/* Kartu 4: Games */}
           <TouchableOpacity
             style={styles.cardBox}
             onPress={() => openProject("games")}
@@ -133,7 +128,6 @@ export default function ProjectSection() {
             </ImageBackground>
           </TouchableOpacity>
 
-          {/* Kartu 5: Fitur Deret Bilangan & Perulangan */}
           <TouchableOpacity
             style={styles.cardBox}
             onPress={() => openProject("bilangan")}
@@ -155,7 +149,6 @@ export default function ProjectSection() {
             </ImageBackground>
           </TouchableOpacity>
 
-          {/* Kartu 6: Fitur Sorting */}
           <TouchableOpacity
             style={styles.cardBox}
             onPress={() => openProject("sorting")}
@@ -178,7 +171,6 @@ export default function ProjectSection() {
           </TouchableOpacity>
         </View>
       ) : (
-        /* Jika Proyek Dipilih, Tampilkan Halaman Penuh Imersif */
         <View style={styles.fullScreenContainer}>
           <View style={styles.topBar}>
             <TouchableOpacity
@@ -225,7 +217,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 4,
   },
-
   gridContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -239,10 +230,63 @@ const styles = StyleSheet.create({
     gap: 16,
     paddingHorizontal: 16,
   },
-
   cardBox: {
     width: 400,
     height: 220,
     borderRadius: 16,
     overflow: "hidden",
-    backgroundColor
+    backgroundColor: "#18181B",
+    marginBottom: 16,
+    cursor: "pointer",
+    transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+    //@ts-ignore
+    ":hover": {
+      transform: "translateY(-8px) scale(1.03)",
+      boxShadow:
+        "0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
+    },
+  } as any,
+  cardBg: {
+    flex: 1,
+    width: "100%",
+    height: "100%",
+    justifyContent: "flex-end",
+  },
+  cardImageStyle: { borderRadius: 16 },
+  cardOverlay: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "flex-end",
+    borderRadius: 16,
+    backgroundColor: "rgba(0, 0, 0, 0.45)",
+  },
+  cardCategory: {
+    color: "#38BDF8",
+    fontSize: 10,
+    fontWeight: "800",
+    letterSpacing: 1.5,
+    marginBottom: 6,
+    textTransform: "uppercase",
+  },
+  cardTitle: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "bold",
+    lineHeight: 20,
+  },
+  fullScreenContainer: {
+    width: "100%",
+    maxWidth: 750,
+    alignSelf: "center",
+    paddingHorizontal: 16,
+  },
+  topBar: { width: "100%", marginBottom: 16, alignItems: "flex-start" },
+  backButton: {
+    backgroundColor: "#E5E7EB",
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+  },
+  backButtonText: { fontSize: 13, fontWeight: "bold", color: "#374151" },
+  fullScrollInner: { paddingBottom: 40, alignItems: "center" },
+});
