@@ -12,18 +12,19 @@ import BranchingFeature from "./branching/BranchingFeature";
 import GamesFeature from "./games/GamesFeature";
 import LuasCalculator from "./math/LuasCalculator";
 import QuestionnaireFeature from "./quiz/QuestionnaireFeature";
-import BilanganFeature from "./bilangan/BilanganFeature"; // <-- Komponen Deret Bilangan baru
+import BilanganFeature from "./bilangan/BilanganFeature";
+import SortingFeature from "./sorting/SortingFeature";
 
 export default function ProjectSection() {
   const { width } = useWindowDimensions();
   const isMobile = width < 600;
 
   const [selectedProject, setSelectedProject] = useState<
-    "math" | "quiz" | "branching" | "games" | "bilangan" | null
+    "math" | "quiz" | "branching" | "games" | "bilangan" | "sorting" | null
   >(null);
 
   const openProject = (
-    type: "math" | "quiz" | "branching" | "games" | "bilangan",
+    type: "math" | "quiz" | "branching" | "games" | "bilangan" | "sorting",
   ) => {
     setSelectedProject(type);
   };
@@ -132,7 +133,7 @@ export default function ProjectSection() {
             </ImageBackground>
           </TouchableOpacity>
 
-          {/* Kartu 5: Fitur Deret Bilangan & Perulangan (Baru) */}
+          {/* Kartu 5: Fitur Deret Bilangan & Perulangan */}
           <TouchableOpacity
             style={styles.cardBox}
             onPress={() => openProject("bilangan")}
@@ -149,6 +150,28 @@ export default function ProjectSection() {
                 <Text style={styles.cardCategory}>LOOPING & ALGORITHM</Text>
                 <Text style={styles.cardTitle}>
                   Fitur Deret Bilangan (For, While, Do-While & Prima)
+                </Text>
+              </View>
+            </ImageBackground>
+          </TouchableOpacity>
+
+          {/* Kartu 6: Fitur Sorting */}
+          <TouchableOpacity
+            style={styles.cardBox}
+            onPress={() => openProject("sorting")}
+            activeOpacity={0.9}
+          >
+            <ImageBackground
+              source={{
+                uri: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+              }}
+              style={styles.cardBg}
+              imageStyle={styles.cardImageStyle}
+            >
+              <View style={styles.cardOverlay}>
+                <Text style={styles.cardCategory}>SORTING ALGORITHM</Text>
+                <Text style={styles.cardTitle}>
+                  Bubble, Selection, Insertion, Merge & Quick Sort (Asc/Desc)
                 </Text>
               </View>
             </ImageBackground>
@@ -178,6 +201,7 @@ export default function ProjectSection() {
             {selectedProject === "branching" && <BranchingFeature />}
             {selectedProject === "games" && <GamesFeature />}
             {selectedProject === "bilangan" && <BilanganFeature />}
+            {selectedProject === "sorting" && <SortingFeature />}
           </ScrollView>
         </View>
       )}
@@ -221,59 +245,4 @@ const styles = StyleSheet.create({
     height: 220,
     borderRadius: 16,
     overflow: "hidden",
-    backgroundColor: "#18181B",
-    marginBottom: 16,
-    cursor: "pointer",
-    transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-    //@ts-ignore
-    ":hover": {
-      transform: "translateY(-8px) scale(1.03)",
-      boxShadow:
-        "0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
-    },
-  } as any,
-  cardBg: {
-    flex: 1,
-    width: "100%",
-    height: "100%",
-    justifyContent: "flex-end",
-  },
-  cardImageStyle: { borderRadius: 16 },
-  cardOverlay: {
-    flex: 1,
-    padding: 20,
-    justifyContent: "flex-end",
-    borderRadius: 16,
-    backgroundColor: "rgba(0, 0, 0, 0.45)",
-  },
-  cardCategory: {
-    color: "#38BDF8",
-    fontSize: 10,
-    fontWeight: "800",
-    letterSpacing: 1.5,
-    marginBottom: 6,
-    textTransform: "uppercase",
-  },
-  cardTitle: {
-    color: "#FFFFFF",
-    fontSize: 15,
-    fontWeight: "bold",
-    lineHeight: 20,
-  },
-
-  fullScreenContainer: {
-    width: "100%",
-    maxWidth: 750,
-    alignSelf: "center",
-    paddingHorizontal: 16,
-  },
-  topBar: { width: "100%", marginBottom: 16, alignItems: "flex-start" },
-  backButton: {
-    backgroundColor: "#E5E7EB",
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 8,
-  },
-  backButtonText: { fontSize: 13, fontWeight: "bold", color: "#374151" },
-  fullScrollInner: { paddingBottom: 40, alignItems: "center" },
-});
+    backgroundColor
