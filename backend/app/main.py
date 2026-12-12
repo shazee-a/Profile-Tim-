@@ -50,6 +50,40 @@ class BilanganInput(BaseModel):
 class PembelianInput(BaseModel):
     total_pembelian: float
 
+
+# ==================== SCHEMAS DASHBOARD POLLING ====================
+class DashboardPollCreate(BaseModel):
+    name: str | None = None
+    weight: float
+    height: float
+    shirt: str
+    shoe: int
+    blood: str
+
+class DashboardPollItem(BaseModel):
+    id: int
+    name: str
+    weight: float
+    height: float
+    shirt: str
+    shoe: int
+    blood: str
+
+dashboard_polls_db: List[dict] = [
+    {"id": 1, "name": "Raka", "weight": 58, "height": 168, "shirt": "M", "shoe": 41, "blood": "O"},
+    {"id": 2, "name": "Nadia", "weight": 49, "height": 158, "shirt": "S", "shoe": 38, "blood": "A"},
+    {"id": 3, "name": "Fajar", "weight": 74, "height": 175, "shirt": "XL", "shoe": 43, "blood": "B"},
+    {"id": 4, "name": "Salsa", "weight": 54, "height": 162, "shirt": "M", "shoe": 39, "blood": "O"},
+    {"id": 5, "name": "Dimas", "weight": 67, "height": 171, "shirt": "L", "shoe": 42, "blood": "AB"},
+    {"id": 6, "name": "Ayu", "weight": 52, "height": 160, "shirt": "S", "shoe": 38, "blood": "A"},
+    {"id": 7, "name": "Bagas", "weight": 81, "height": 178, "shirt": "XL", "shoe": 44, "blood": "O"},
+    {"id": 8, "name": "Tari", "weight": 61, "height": 165, "shirt": "L", "shoe": 40, "blood": "B"},
+    {"id": 9, "name": "Hendra", "weight": 65, "height": 170, "shirt": "L", "shoe": 42, "blood": "O"},
+    {"id": 10, "name": "Putri", "weight": 47, "height": 156, "shirt": "S", "shoe": 37, "blood": "A"},
+    {"id": 11, "name": "Ilham", "weight": 71, "height": 173, "shirt": "L", "shoe": 42, "blood": "B"},
+    {"id": 12, "name": "Nisa", "weight": 56, "height": 163, "shirt": "M", "shoe": 39, "blood": "O"},
+]
+
 # ==================== DATABASE INITIALIZATION ====================
 polling_db: Dict[str, int] = {
     "Badminton": 0,
@@ -389,3 +423,42 @@ def deret_bilangan_prima():
         "deskripsi": "20 Angka Prima Pertama",
         "deret": hasil
     }
+
+# ==================== ENDPOINTS DASHBOARD POLLING ====================
+@app.get("/api/v1/dashboard/polls", response_model=List[DashboardPollItem])
+def get_dashboard_polls():
+    return dashboard_polls_db
+
+@app.post("/api/v1/dashboard/polls", response_model=DashboardPollItem)
+def create_dashboard_poll(payload: DashboardPollCreate):
+    clean_name = (payload.name or "").strip() or f"Peserta {len(dashboard_polls_db) + 1}"
+    new_item = {
+        "id": int(math.fmod(len(dashboard_polls_db) + 101, 1000000)) + len(dashboard_polls_db) * 10,
+        "name": clean_name,
+        "weight": payload.weight,
+        "height": payload.height,
+        "shirt": payload.shirt,
+        "shoe": payload.shoe,
+        "blood": payload.blood,
+    }
+    dashboard_polls_db.append(new_item)
+    return new_item
+
+@app.post("/api/v1/dashboard/polls/reset", response_model=List[DashboardPollItem])
+def reset_dashboard_polls():
+    global dashboard_polls_db
+    dashboard_polls_db = [
+        {"id": 1, "name": "Raka", "weight": 58, "height": 168, "shirt": "M", "shoe": 41, "blood": "O"},
+        {"id": 2, "name": "Nadia", "weight": 49, "height": 158, "shirt": "S", "shoe": 38, "blood": "A"},
+        {"id": 3, "name": "Fajar", "weight": 74, "height": 175, "shirt": "XL", "shoe": 43, "blood": "B"},
+        {"id": 4, "name": "Salsa", "weight": 54, "height": 162, "shirt": "M", "shoe": 39, "blood": "O"},
+        {"id": 5, "name": "Dimas", "weight": 67, "height": 171, "shirt": "L", "shoe": 42, "blood": "AB"},
+        {"id": 6, "name": "Ayu", "weight": 52, "height": 160, "shirt": "S", "shoe": 38, "blood": "A"},
+        {"id": 7, "name": "Bagas", "weight": 81, "height": 178, "shirt": "XL", "shoe": 44, "blood": "O"},
+        {"id": 8, "name": "Tari", "weight": 61, "height": 165, "shirt": "L", "shoe": 40, "blood": "B"},
+        {"id": 9, "name": "Hendra", "weight": 65, "height": 170, "shirt": "L", "shoe": 42, "blood": "O"},
+        {"id": 10, "name": "Putri", "weight": 47, "height": 156, "shirt": "S", "shoe": 37, "blood": "A"},
+        {"id": 11, "name": "Ilham", "weight": 71, "height": 173, "shirt": "L", "shoe": 42, "blood": "B"},
+        {"id": 12, "name": "Nisa", "weight": 56, "height": 163, "shirt": "M", "shoe": 39, "blood": "O"},
+    ]
+    return dashboard_polls_db
