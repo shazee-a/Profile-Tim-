@@ -14,17 +14,18 @@ import GamesFeature from "./games/GamesFeature";
 import LuasCalculator from "./math/LuasCalculator";
 import QuestionnaireFeature from "./quiz/QuestionnaireFeature";
 import SortingFeature from "./sorting/SortingFeature";
+import Size from "./dashboard/size";
 
 export default function ProjectSection() {
   const { width } = useWindowDimensions();
   const isMobile = width < 600;
 
   const [selectedProject, setSelectedProject] = useState<
-    "math" | "quiz" | "branching" | "games" | "bilangan" | "sorting" | null
+    "math" | "quiz" | "branching" | "games" | "bilangan" | "sorting" | "dashboard" | null
   >(null);
 
   const openProject = (
-    type: "math" | "quiz" | "branching" | "games" | "bilangan" | "sorting",
+    type: "math" | "quiz" | "branching" | "games" | "bilangan" | "sorting" | "dashboard",
   ) => {
     setSelectedProject(type);
   };
@@ -169,6 +170,27 @@ export default function ProjectSection() {
               </View>
             </ImageBackground>
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.cardBox}
+            onPress={() => openProject("dashboard")}
+            activeOpacity={0.9}
+          >
+            <ImageBackground
+              source={{
+                uri: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+              }}
+              style={styles.cardBg}
+              imageStyle={styles.cardImageStyle}
+            >
+              <View style={styles.cardOverlay}>
+                <Text style={styles.cardCategory}>DASHBOARD</Text>
+                <Text style={styles.cardTitle}>
+                  5 Grafik Berbeda & Polling Kelas (Berat, Tinggi, Baju, Sepatu, Gol. Darah)
+                </Text>
+              </View>
+            </ImageBackground>
+          </TouchableOpacity>
         </View>
       ) : (
         <View style={styles.fullScreenContainer}>
@@ -194,6 +216,7 @@ export default function ProjectSection() {
             {selectedProject === "games" && <GamesFeature />}
             {selectedProject === "bilangan" && <BilanganFeature />}
             {selectedProject === "sorting" && <SortingFeature />}
+            {selectedProject === "dashboard" && <Size />}
           </ScrollView>
         </View>
       )}
