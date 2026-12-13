@@ -145,11 +145,11 @@ export default function Size() {
 
   const [polls, setPolls] = useState<PollEntry[]>(INITIAL_POLLS);
   const [name, setName] = useState("");
-  const [weightInput, setWeightInput] = useState("65");
-  const [heightInput, setHeightInput] = useState("170");
-  const [shirt, setShirt] = useState<ShirtSize>("L");
-  const [shoeInput, setShoeInput] = useState("42");
-  const [blood, setBlood] = useState<BloodType>("O");
+  const [weightInput, setWeightInput] = useState("");
+  const [heightInput, setHeightInput] = useState("");
+  const [shirt, setShirt] = useState<ShirtSize>("S");
+  const [shoeInput, setShoeInput] = useState("");
+  const [blood, setBlood] = useState<BloodType>("A");
   const [feedback, setFeedback] = useState("");
 
   const handleAddPoll = () => {
