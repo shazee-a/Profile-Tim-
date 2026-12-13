@@ -8,6 +8,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import Svg, { Circle, G } from "react-native-svg";
 
 type ShirtSize = "S" | "M" | "L" | "XL";
 type BloodType = "A" | "B" | "AB" | "O";
@@ -23,18 +24,114 @@ interface PollEntry {
 }
 
 const INITIAL_POLLS: PollEntry[] = [
-  { id: 1, name: "Raka", weight: 58, height: 168, shirt: "M", shoe: 41, blood: "O" },
-  { id: 2, name: "Nadia", weight: 49, height: 158, shirt: "S", shoe: 38, blood: "A" },
-  { id: 3, name: "Fajar", weight: 74, height: 175, shirt: "XL", shoe: 43, blood: "B" },
-  { id: 4, name: "Salsa", weight: 54, height: 162, shirt: "M", shoe: 39, blood: "O" },
-  { id: 5, name: "Dimas", weight: 67, height: 171, shirt: "L", shoe: 42, blood: "AB" },
-  { id: 6, name: "Ayu", weight: 52, height: 160, shirt: "S", shoe: 38, blood: "A" },
-  { id: 7, name: "Bagas", weight: 81, height: 178, shirt: "XL", shoe: 44, blood: "O" },
-  { id: 8, name: "Tari", weight: 61, height: 165, shirt: "L", shoe: 40, blood: "B" },
-  { id: 9, name: "Hendra", weight: 65, height: 170, shirt: "L", shoe: 42, blood: "O" },
-  { id: 10, name: "Putri", weight: 47, height: 156, shirt: "S", shoe: 37, blood: "A" },
-  { id: 11, name: "Ilham", weight: 71, height: 173, shirt: "L", shoe: 42, blood: "B" },
-  { id: 12, name: "Nisa", weight: 56, height: 163, shirt: "M", shoe: 39, blood: "O" },
+  {
+    id: 1,
+    name: "Raka",
+    weight: 58,
+    height: 168,
+    shirt: "M",
+    shoe: 41,
+    blood: "O",
+  },
+  {
+    id: 2,
+    name: "Nadia",
+    weight: 49,
+    height: 158,
+    shirt: "S",
+    shoe: 38,
+    blood: "A",
+  },
+  {
+    id: 3,
+    name: "Fajar",
+    weight: 74,
+    height: 175,
+    shirt: "XL",
+    shoe: 43,
+    blood: "B",
+  },
+  {
+    id: 4,
+    name: "Salsa",
+    weight: 54,
+    height: 162,
+    shirt: "M",
+    shoe: 39,
+    blood: "O",
+  },
+  {
+    id: 5,
+    name: "Dimas",
+    weight: 67,
+    height: 171,
+    shirt: "L",
+    shoe: 42,
+    blood: "AB",
+  },
+  {
+    id: 6,
+    name: "Ayu",
+    weight: 52,
+    height: 160,
+    shirt: "S",
+    shoe: 38,
+    blood: "A",
+  },
+  {
+    id: 7,
+    name: "Bagas",
+    weight: 81,
+    height: 178,
+    shirt: "XL",
+    shoe: 44,
+    blood: "O",
+  },
+  {
+    id: 8,
+    name: "Tari",
+    weight: 61,
+    height: 165,
+    shirt: "L",
+    shoe: 40,
+    blood: "B",
+  },
+  {
+    id: 9,
+    name: "Hendra",
+    weight: 65,
+    height: 170,
+    shirt: "L",
+    shoe: 42,
+    blood: "O",
+  },
+  {
+    id: 10,
+    name: "Putri",
+    weight: 47,
+    height: 156,
+    shirt: "S",
+    shoe: 37,
+    blood: "A",
+  },
+  {
+    id: 11,
+    name: "Ilham",
+    weight: 71,
+    height: 173,
+    shirt: "L",
+    shoe: 42,
+    blood: "B",
+  },
+  {
+    id: 12,
+    name: "Nisa",
+    weight: 56,
+    height: 163,
+    shirt: "M",
+    shoe: 39,
+    blood: "O",
+  },
 ];
 
 const SHIRT_LIST: ShirtSize[] = ["S", "M", "L", "XL"];
@@ -60,8 +157,20 @@ export default function Size() {
     const h = Number(heightInput);
     const s = Number(shoeInput);
 
-    if (!w || w < 25 || w > 200 || !h || h < 100 || h > 230 || !s || s < 30 || s > 50) {
-      setFeedback("Cek input: Berat (25-200 kg), Tinggi (100-230 cm), Sepatu (30-50).");
+    if (
+      !w ||
+      w < 25 ||
+      w > 200 ||
+      !h ||
+      h < 100 ||
+      h > 230 ||
+      !s ||
+      s < 30 ||
+      s > 50
+    ) {
+      setFeedback(
+        "Cek input: Berat (25-200 kg), Tinggi (100-230 cm), Sepatu (30-50).",
+      );
       return;
     }
 
@@ -77,7 +186,9 @@ export default function Size() {
 
     setPolls((prev) => [...prev, nextEntry]);
     setName("");
-    setFeedback(`Data "${nextEntry.name}" masuk ke polling & semua grafik ter-update!`);
+    setFeedback(
+      `Data "${nextEntry.name}" masuk ke polling & semua grafik ter-update!`,
+    );
   };
 
   const handleReset = () => {
@@ -142,7 +253,10 @@ export default function Size() {
 
   const bloodStats = useMemo(() => {
     const total = polls.length || 1;
-    const maxCount = Math.max(1, ...BLOOD_LIST.map((b) => polls.filter((p) => p.blood === b).length));
+    const maxCount = Math.max(
+      1,
+      ...BLOOD_LIST.map((b) => polls.filter((p) => p.blood === b).length),
+    );
     return BLOOD_LIST.map((b, i) => {
       const count = polls.filter((p) => p.blood === b).length;
       const pct = Math.round((count / total) * 100);
@@ -200,7 +314,11 @@ export default function Size() {
                 style={[styles.chip, active && styles.chipActive]}
                 onPress={() => setShirt(sz)}
               >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>{sz}</Text>
+                <Text
+                  style={[styles.chipText, active && styles.chipTextActive]}
+                >
+                  {sz}
+                </Text>
               </TouchableOpacity>
             );
           })}
@@ -224,7 +342,11 @@ export default function Size() {
                 style={[styles.chip, active && styles.chipActive]}
                 onPress={() => setBlood(b)}
               >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>{b}</Text>
+                <Text
+                  style={[styles.chipText, active && styles.chipTextActive]}
+                >
+                  {b}
+                </Text>
               </TouchableOpacity>
             );
           })}
@@ -246,18 +368,67 @@ export default function Size() {
         <Text style={styles.chartBadge}>GRAFIK 1 • DONUT PROPORSI</Text>
         <Text style={styles.cardHeading}>Ukuran Baju Kelas</Text>
         <View style={styles.donutContainer}>
-          <View style={styles.donutRing}>
-            <View style={styles.donutHole}>
-              <Text style={styles.donutTotal}>{polls.length}</Text>
-              <Text style={styles.donutSub}>Data</Text>
-            </View>
-          </View>
+          {(() => {
+            const size = 136;
+            const strokeWidth = 22;
+            const radius = (size - strokeWidth) / 2;
+            const circumference = 2 * Math.PI * radius;
+            let cumulativeRatio = 0;
+
+            return (
+              <View
+                style={{
+                  position: "relative",
+                  width: size,
+                  height: size,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+                  <G rotation={-90} origin={`${size / 2}, ${size / 2}`}>
+                    {shirtStats.map((item) => {
+                      const ratio = polls.length
+                        ? item.count / polls.length
+                        : 0;
+                      const dashLength = ratio * circumference;
+                      const dashOffset = -cumulativeRatio * circumference;
+                      cumulativeRatio += ratio;
+
+                      if (ratio <= 0) return null;
+
+                      return (
+                        <Circle
+                          key={item.label}
+                          cx={size / 2}
+                          cy={size / 2}
+                          r={radius}
+                          stroke={item.color}
+                          strokeWidth={strokeWidth}
+                          fill="transparent"
+                          strokeDasharray={`${dashLength} ${circumference}`}
+                          strokeDashoffset={dashOffset}
+                        />
+                      );
+                    })}
+                  </G>
+                </Svg>
+
+                <View style={[styles.donutHole, { position: "absolute" }]}>
+                  <Text style={styles.donutTotal}>{polls.length}</Text>
+                  <Text style={styles.donutSub}>Data</Text>
+                </View>
+              </View>
+            );
+          })()}
+
           <View style={styles.legendCol}>
             {shirtStats.map((item) => (
               <View key={item.label} style={styles.legendItem}>
                 <View style={[styles.dot, { backgroundColor: item.color }]} />
                 <Text style={styles.legendText}>
-                  {item.label}: <Text style={styles.bold}>{item.count}</Text> ({item.pct}%)
+                  {item.label}: <Text style={styles.bold}>{item.count}</Text> (
+                  {item.pct}%)
                 </Text>
               </View>
             ))}
@@ -270,12 +441,17 @@ export default function Size() {
         <Text style={styles.cardHeading}>Distribusi Nomor Sepatu</Text>
         <View style={styles.vBarArea}>
           {shoeStats.rows.map((item) => {
-            const heightPct = Math.max(6, Math.round((item.count / shoeStats.maxCount) * 100));
+            const heightPct = Math.max(
+              6,
+              Math.round((item.count / shoeStats.maxCount) * 100),
+            );
             return (
               <View key={item.label} style={styles.vBarCol}>
                 <Text style={styles.vBarValue}>{item.count}</Text>
                 <View style={styles.vBarTrack}>
-                  <View style={[styles.vBarFill, { height: `${heightPct}%` }]} />
+                  <View
+                    style={[styles.vBarFill, { height: `${heightPct}%` }]}
+                  />
                 </View>
                 <Text style={styles.vBarLabel}>{item.label}</Text>
               </View>
@@ -295,13 +471,18 @@ export default function Size() {
               const span = Math.max(1, heightTrend.maxH - heightTrend.minH);
               const bottomPct = Math.min(
                 90,
-                Math.max(8, Math.round(((person.height - heightTrend.minH) / span) * 85))
+                Math.max(
+                  8,
+                  Math.round(((person.height - heightTrend.minH) / span) * 85),
+                ),
               );
               return (
                 <View key={person.id} style={styles.linePointCol}>
                   <Text style={styles.pointVal}>{person.height}</Text>
                   <View style={styles.pointGuide}>
-                    <View style={[styles.pointDot, { bottom: `${bottomPct}%` }]} />
+                    <View
+                      style={[styles.pointDot, { bottom: `${bottomPct}%` }]}
+                    />
                   </View>
                   <Text style={styles.pointIdx}>#{idx + 1}</Text>
                 </View>
@@ -317,13 +498,19 @@ export default function Size() {
           Kelompok Berat Badan (Rata-rata: {weightBuckets.avgW} kg)
         </Text>
         {weightBuckets.buckets.map((b) => {
-          const widthPct = Math.max(4, Math.round((b.count / weightBuckets.maxCount) * 100));
+          const widthPct = Math.max(
+            4,
+            Math.round((b.count / weightBuckets.maxCount) * 100),
+          );
           return (
             <View key={b.label} style={styles.hBarRow}>
               <Text style={styles.hBarLabel}>{b.label}</Text>
               <View style={styles.hBarTrack}>
                 <View
-                  style={[styles.hBarFill, { width: `${widthPct}%`, backgroundColor: b.color }]}
+                  style={[
+                    styles.hBarFill,
+                    { width: `${widthPct}%`, backgroundColor: b.color },
+                  ]}
                 />
               </View>
               <Text style={styles.hBarCount}>{b.count}</Text>
@@ -367,8 +554,18 @@ export default function Size() {
 const styles = StyleSheet.create({
   wrapper: { width: "100%" },
   content: { paddingBottom: 32, gap: 16 },
-  title: { fontSize: 22, fontWeight: "900", color: "#111827", textAlign: "center" },
-  subtitle: { fontSize: 13, color: "#6B7280", textAlign: "center", marginBottom: 4 },
+  title: {
+    fontSize: 22,
+    fontWeight: "900",
+    color: "#111827",
+    textAlign: "center",
+  },
+  subtitle: {
+    fontSize: 13,
+    color: "#6B7280",
+    textAlign: "center",
+    marginBottom: 4,
+  },
   card: {
     backgroundColor: "#FFFFFF",
     borderRadius: 14,
@@ -385,8 +582,19 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     marginBottom: 4,
   },
-  cardHeading: { fontSize: 16, fontWeight: "800", color: "#111827", marginBottom: 12 },
-  label: { fontSize: 12, fontWeight: "700", color: "#374151", marginBottom: 6, marginTop: 6 },
+  cardHeading: {
+    fontSize: 16,
+    fontWeight: "800",
+    color: "#111827",
+    marginBottom: 12,
+  },
+  label: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: "#374151",
+    marginBottom: 6,
+    marginTop: 6,
+  },
   input: {
     borderWidth: 1,
     borderColor: "#D1D5DB",
@@ -428,8 +636,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   secondaryBtnText: { color: "#1F2937", fontWeight: "700", fontSize: 13 },
-  feedbackText: { marginTop: 10, fontSize: 12, fontWeight: "600", color: "#059669" },
-  donutContainer: { flexDirection: "row", alignItems: "center", gap: 20, flexWrap: "wrap" },
+  feedbackText: {
+    marginTop: 10,
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#059669",
+  },
+  donutContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 20,
+    flexWrap: "wrap",
+  },
   donutRing: {
     width: 116,
     height: 116,
@@ -463,8 +681,18 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     gap: 6,
   },
-  vBarCol: { flex: 1, alignItems: "center", height: "100%", justifyContent: "flex-end" },
-  vBarValue: { fontSize: 11, fontWeight: "700", color: "#111827", marginBottom: 4 },
+  vBarCol: {
+    flex: 1,
+    alignItems: "center",
+    height: "100%",
+    justifyContent: "flex-end",
+  },
+  vBarValue: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: "#111827",
+    marginBottom: 4,
+  },
   vBarTrack: {
     width: "100%",
     maxWidth: 28,
@@ -475,7 +703,12 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   vBarFill: { width: "100%", backgroundColor: "#2563EB", borderRadius: 6 },
-  vBarLabel: { fontSize: 11, fontWeight: "700", color: "#4B5563", marginTop: 6 },
+  vBarLabel: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: "#4B5563",
+    marginTop: 6,
+  },
   lineChartBox: {
     backgroundColor: "#F9FAFB",
     borderRadius: 10,
@@ -483,8 +716,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E5E7EB",
   },
-  lineTrack: { flexDirection: "row", alignItems: "stretch", justifyContent: "space-between", height: 130 },
-  linePointCol: { flex: 1, alignItems: "center", justifyContent: "space-between" },
+  lineTrack: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    justifyContent: "space-between",
+    height: 130,
+  },
+  linePointCol: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
   pointVal: { fontSize: 10, fontWeight: "700", color: "#1F2937" },
   pointGuide: {
     flex: 1,
@@ -502,7 +744,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#EA580C",
   },
   pointIdx: { fontSize: 10, color: "#6B7280", fontWeight: "600" },
-  hBarRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 10 },
+  hBarRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginBottom: 10,
+  },
   hBarLabel: { width: 78, fontSize: 12, fontWeight: "700", color: "#374151" },
   hBarTrack: {
     flex: 1,
@@ -512,8 +759,19 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   hBarFill: { height: "100%", borderRadius: 9 },
-  hBarCount: { width: 26, textAlign: "right", fontSize: 12, fontWeight: "800", color: "#111827" },
-  radarGrid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 10 },
+  hBarCount: {
+    width: 26,
+    textAlign: "right",
+    fontSize: 12,
+    fontWeight: "800",
+    color: "#111827",
+  },
+  radarGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    gap: 10,
+  },
   radarCard: {
     width: "47%",
     alignItems: "center",
@@ -523,7 +781,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E5E7EB",
   },
-  radarTitle: { fontSize: 13, fontWeight: "800", color: "#111827", marginBottom: 8 },
+  radarTitle: {
+    fontSize: 13,
+    fontWeight: "800",
+    color: "#111827",
+    marginBottom: 8,
+  },
   radialOuter: {
     width: 76,
     height: 76,
